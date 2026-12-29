@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Red Ultimatrix — Albedo's Ultimate Alien Pet for AntiGem</title>
+  <meta name="description" content="Albedo's red Ultimatrix from Ben 10 as a floating picture pet for AntiGem. Official Ultimatrix artwork recolored red, plus all 10 Ultimate Alien origin aliens and all 8 Ultimate forms — tap to transform.">
+  <meta name="theme-color" content="#060b08">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Red Ultimatrix — Albedo's Ultimate Alien Pet for AntiGem">
+  <meta property="og:description" content="Albedo's red Ultimatrix, 10 Ultimate Alien origin aliens and all 8 Ultimate forms — tap to transform. It's Ultimate Hero Time!">
+  <meta property="og:url" content="https://rdnrdev.github.io/red-ultimatrix-pet/">
+  <meta property="og:image" content="https://rdnrdev.github.io/red-ultimatrix-pet/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Red Ultimatrix — Albedo's Ultimate Alien Pet for AntiGem">
+  <meta name="twitter:description" content="Albedo's red Ultimatrix as a floating pet for AntiGem. Tap to transform through all 10 Ultimate Alien origin aliens and 8 Ultimate forms.">
+  <meta name="twitter:image" content="https://rdnrdev.github.io/red-ultimatrix-pet/social-preview.png">
+  <style>
+    :root {
+      --bg: #0b0507;
+      --bg-2: #160a0d;
+      --panel: rgba(28, 13, 17, 0.88);
+      --panel-solid: #1a0d11;
+      --line: rgba(255, 72, 68, 0.18);
+      --line-strong: rgba(255, 72, 68, 0.42);
+      --green: #ff4844;
+      --green-bright: #ff8a74;
+      --gold: #ffc440;
+      --gold-bright: #ffe28c;
+      --cream: #fff1e8;
+      --muted: #e0aca8;
+      --muted-2: #b98a86;
+      --danger: #ffb86b;
+      --radius: 22px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      --font: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--cream);
+      background:
+        radial-gradient(900px 520px at 12% 8%, rgba(255, 72, 68, 0.12), transparent 60%),
+        radial-gradient(700px 460px at 92% 28%, rgba(255, 196, 64, 0.05), transparent 65%),
+        var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { color: var(--green-bright); }
+    img { max-width: 100%; height: auto; display: block; }
+    code, pre { font-family: var(--mono); }
+    ::selection { background: rgba(255, 72, 68, 0.3); color: var(--cream); }
+    .wrap { width: min(1200px, calc(100% - 40px)); margin: 0 auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(5, 10, 7, 0.82);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 72, 68, 0.12);
+    }
+    .nav-inner { display: flex; align-items: center; gap: 22px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--cream); font-weight: 800; letter-spacing: 0.08em; font-size: 15px; }
+    .brand img { width: 28px; height: 28px; }
+    .brand span.tag { color: var(--green); font-weight: 700; font-size: 11px; letter-spacing: 0.12em; opacity: 0.85; }
+    .nav-links { display: flex; align-items: center; gap: 22px; margin-left: auto; font-size: 14px; }
+    .nav-links a { color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-links a.gh { color: #150708; background: var(--green); padding: 8px 14px; border-radius: 999px; font-weight: 800; transition: transform 0.15s ease, background 0.15s ease; }
+    .nav-links a.gh:hover { background: var(--green-bright); transform: translateY(-1px); color: #150708; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 999px; font-weight: 800; font-size: 14.5px;
+      border: 1px solid var(--line-strong); color: var(--cream); background: rgba(255, 72, 68, 0.06);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer; text-align: center; line-height: 1.2;
+    }
+    .btn:hover { transform: translateY(-1px); background: rgba(255, 72, 68, 0.12); color: var(--cream); border-color: var(--green); }
+    .btn.primary { background: linear-gradient(135deg, var(--green-bright), var(--green)); color: #120608; border-color: transparent; box-shadow: 0 10px 34px rgba(255, 72, 68, 0.22); }
+    .btn.primary:hover { background: linear-gradient(135deg, #ffb3a0, var(--green-bright)); color: #120608; }
+    .btn.ghost { border-color: rgba(255, 255, 255, 0.14); background: transparent; color: var(--muted); }
+    .btn.ghost:hover { color: var(--cream); border-color: rgba(255, 255, 255, 0.3); }
+    .btn.small { padding: 9px 15px; font-size: 13px; }
+    .hero { padding: 70px 0 54px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255, 95, 80, 0.16) 1px, transparent 1px);
+      background-size: 30px 30px; mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 85%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 85%);
+    }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1fr 1.06fr; gap: 48px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+      border: 1px solid var(--line); background: rgba(28, 13, 17, 0.7); padding: 7px 13px; border-radius: 999px;
+    }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    h1 { font-size: clamp(42px, 6.4vw, 78px); line-height: 0.98; letter-spacing: -0.035em; margin: 20px 0 18px; font-weight: 900; }
+    h1 .grad { background: linear-gradient(135deg, var(--cream) 8%, var(--green-bright) 45%, var(--green) 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--muted); font-size: 17px; max-width: 560px; margin: 0 0 26px; }
+    .lead strong { color: var(--cream); font-weight: 700; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+    .minifacts { display: flex; flex-wrap: wrap; gap: 10px 26px; padding-top: 20px; border-top: 1px solid var(--line); max-width: 560px; }
+    .minifacts div { display: flex; flex-direction: column; line-height: 1.25; }
+    .minifacts b { font-size: 19px; font-weight: 800; color: var(--cream); }
+    .minifacts span { font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted-2); font-weight: 700; }
+    .hero-visual { position: relative; }
+    .hero-visual::before { content: ""; position: absolute; inset: -30px; background: radial-gradient(closest-side, rgba(255, 72, 68, 0.2), transparent 72%); filter: blur(12px); z-index: 0; }
+    .demo-frame {
+      position: relative; z-index: 1; border-radius: 24px; overflow: hidden;
+      border: 1px solid var(--line-strong); background: var(--panel-solid);
+      box-shadow: var(--shadow), 0 0 0 6px rgba(255, 72, 68, 0.04);
+      transform: perspective(1200px) rotateY(-2.5deg) rotateX(1deg);
+    }
+    .demo-frame img { width: 100%; }
+    .caption { position: relative; z-index: 1; margin: 12px 4px 0; font-size: 12.5px; color: var(--muted-2); text-align: center; }
+    section { padding: 64px 0; }
+    section.alt { background: linear-gradient(180deg, rgba(13, 24, 17, 0.55), rgba(5, 10, 7, 0.2)); border-top: 1px solid rgba(255, 72, 68, 0.09); border-bottom: 1px solid rgba(255, 72, 68, 0.09); }
+    .section-head { max-width: 760px; margin-bottom: 32px; }
+    .kicker { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 10px; }
+    .kicker.gold { color: var(--gold); }
+    h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 12px; font-weight: 900; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 16px; }
+    .section-head p strong { color: var(--cream); }
+    .install-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.22); }
+    .card.recommended { border-color: var(--line-strong); background: linear-gradient(180deg, rgba(42, 16, 20, 0.92), rgba(24, 10, 13, 0.92)); }
+    .card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+    .card h3 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+    .badge { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: rgba(255, 72, 68, 0.14); color: var(--green-bright); border: 1px solid rgba(255, 72, 68, 0.34); }
+    .card p { color: var(--muted); font-size: 14.5px; margin: 0 0 16px; }
+    .steps { margin: 0 0 18px; padding: 0; list-style: none; counter-reset: step; }
+    .steps li { position: relative; padding-left: 36px; margin-bottom: 12px; color: var(--muted); font-size: 14.5px; }
+    .steps li strong { color: var(--cream); }
+    .steps li::before {
+      counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0;
+      width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(255, 72, 68, 0.12); border: 1px solid var(--line-strong); color: var(--green-bright);
+      font-size: 12px; font-weight: 800;
+    }
+    .codebox { display: flex; align-items: center; gap: 10px; background: #12070a; border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px 11px 15px; margin: 12px 0 6px; font-size: 13px; color: var(--cream); overflow: hidden; }
+    .codebox code { flex: 1; overflow-x: auto; white-space: nowrap; scrollbar-width: thin; }
+    .copy { flex: none; border: 1px solid var(--line-strong); background: rgba(255, 72, 68, 0.1); color: var(--green-bright); font: inherit; font-weight: 700; font-size: 12px; padding: 6px 12px; border-radius: 9px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; white-space: nowrap; }
+    .copy:hover { background: var(--green); color: #120608; }
+    .hint { font-size: 12.5px; color: var(--muted-2); margin: 8px 0 0; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .checksum { font-size: 11.5px; color: var(--muted-2); word-break: break-all; margin-top: 12px; line-height: 1.5; }
+    .checksum code { color: var(--muted); }
+    .callout { margin-top: 20px; display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 16px; border: 1px dashed var(--line-strong); background: rgba(255, 72, 68, 0.05); color: var(--muted); font-size: 14px; }
+    .callout b { color: var(--cream); }
+    .callout .ic { color: var(--green); font-size: 18px; line-height: 1.3; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 24px; transition: transform 0.18s ease, border-color 0.18s ease; }
+    .feature:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+    .feature .icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: rgba(255, 72, 68, 0.1); border: 1px solid var(--line); color: var(--green-bright); margin-bottom: 15px; }
+    .feature .icon svg { width: 22px; height: 22px; }
+    .feature h3 { margin: 0 0 7px; font-size: 17.5px; letter-spacing: -0.01em; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+    .feature p b { color: var(--cream); font-weight: 700; }
+    .transform-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 26px; }
+    .tstep { background: rgba(20, 8, 11, 0.8); border: 1px solid var(--line); border-radius: 16px; padding: 16px; position: relative; overflow: hidden; }
+    .tstep .num { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--green); text-transform: uppercase; }
+    .tstep h4 { margin: 6px 0 4px; font-size: 15px; }
+    .tstep p { margin: 0; font-size: 12.5px; color: var(--muted-2); }
+    .tstep::after { content: "→"; position: absolute; right: -9px; top: 50%; transform: translateY(-50%); color: var(--green); font-size: 20px; opacity: 0.65; }
+    .tstep:last-child::after { display: none; }
+    .group-title { display: flex; align-items: center; gap: 12px; margin: 34px 0 16px; }
+    .group-title:first-of-type { margin-top: 0; }
+    .group-title h3 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+    .group-title span { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--green-bright); background: rgba(255, 72, 68, 0.08); }
+    .group-title.gold span { border-color: rgba(255, 196, 64, 0.45); color: var(--gold-bright); background: rgba(255, 196, 64, 0.08); }
+    .group-title.gold h3 { color: var(--gold-bright); }
+    .aliens-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .alien { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--panel-solid); transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+    .alien:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: 0 16px 44px rgba(0, 0, 0, 0.4); }
+    .alien.ult { border-color: rgba(255, 196, 64, 0.24); }
+    .alien.ult:hover { border-color: rgba(255, 196, 64, 0.6); box-shadow: 0 16px 44px rgba(120, 76, 0, 0.35); }
+    .alien img { width: 100%; aspect-ratio: 320 / 360; object-fit: cover; }
+    .alien figcaption { padding: 9px 8px 11px; text-align: center; font-size: 12.5px; font-weight: 800; color: var(--cream); border-top: 1px solid rgba(255, 72, 68, 0.1); }
+    .alien figcaption span { display: block; font-size: 9px; letter-spacing: 0.1em; color: var(--muted-2); font-weight: 700; margin-top: 2px; }
+    .alien.ult figcaption span { color: #cfa857; }
+    .faq { display: grid; gap: 10px; max-width: 880px; }
+    details { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 0 20px; transition: border-color 0.15s ease; }
+    details[open] { border-color: var(--line-strong); background: linear-gradient(180deg, rgba(38, 15, 19, 0.92), rgba(22, 9, 12, 0.92)); }
+    summary { cursor: pointer; list-style: none; padding: 17px 28px 17px 0; font-weight: 750; font-size: 15.5px; color: var(--cream); position: relative; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--green); font-size: 22px; font-weight: 400; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details .answer { padding: 0 0 18px; color: var(--muted); font-size: 14.5px; }
+    details .answer p { margin: 0 0 8px; }
+    details .answer p:last-child { margin-bottom: 0; }
+    details .answer code { background: #12070a; padding: 2px 6px; border-radius: 6px; font-size: 12.5px; color: var(--green-bright); border: 1px solid var(--line); }
+    .notice-box { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 22px; align-items: start; }
+    .notice-box .card p:last-child { margin-bottom: 0; }
+    .license-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .license-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); }
+    .license-list li b { color: var(--cream); }
+    .license-list .tick { color: var(--green); font-weight: 900; }
+    .license-list .cross { color: var(--danger); font-weight: 900; }
+    footer { border-top: 1px solid var(--line); padding: 34px 0 44px; color: var(--muted-2); font-size: 13px; }
+    .footer-grid { display: flex; gap: 26px; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+    .footer-brand { display: flex; gap: 12px; align-items: center; max-width: 420px; }
+    .footer-brand img { width: 36px; height: 36px; flex: none; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .footer-links a { color: var(--muted); }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-note { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255, 72, 68, 0.09); max-width: 960px; font-size: 12px; line-height: 1.65; }
+    .footer-note b { color: var(--muted); font-weight: 700; }
+    @media (max-width: 1080px) {
+      .aliens-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 1020px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .hero-copy { max-width: 680px; }
+      .demo-frame { transform: none; max-width: 720px; margin: 0 auto; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .transform-strip { grid-template-columns: repeat(2, 1fr); }
+      .tstep:nth-child(2)::after { display: none; }
+      .notice-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .nav-links a:not(.gh) { display: none; }
+      .nav-links { gap: 10px; }
+      .hero { padding: 44px 0 40px; }
+      .install-grid { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .aliens-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .transform-strip { grid-template-columns: 1fr; }
+      .tstep::after { display: none; }
+      .minifacts { gap: 14px 20px; }
+      section { padding: 48px 0; }
+      .cta-row .btn { flex: 1 1 auto; }
+      .card { padding: 20px; }
+    }
+    @media (max-width: 480px) {
+      .aliens-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Red Ultimatrix pet home">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        RED ULTIMATRIX <span class="tag">BEN 10 PET</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#install">Install</a>
+        <a href="#features">Features</a>
+        <a href="#aliens">Aliens</a>
+        <a href="#ultimates">Ultimate forms</a>
+        <a href="#faq">FAQ</a>
+        <a class="gh" href="https://github.com/RDNRDEV/red-ultimatrix-pet" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span> AntiGem picture pet · fan source</div>
+          <h1>It's <span class="grad">Ultimate Hero Time!</span></h1>
+          <p class="lead"><strong>Albedo’s red Ultimatrix</strong> from <strong>Ben 10: Ultimate Alien</strong> as a smooth floating pet for <strong>AntiGem</strong>. The official Ultimatrix watch and dial recolored to Albedo’s red scheme, plus official artwork for <strong>all 10 Ultimate Alien origin aliens and all 8 Ultimate forms</strong> — tap the watch and it transforms.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="#install">Install in AntiGem</a>
+            <a class="btn" href="https://github.com/RDNRDEV/red-ultimatrix-pet/releases/download/v1.0.0/redultimatrix.zip">Download zip</a>
+            <a class="btn ghost" href="https://github.com/RDNRDEV/red-ultimatrix-pet" target="_blank" rel="noopener">Source on GitHub</a>
+          </div>
+          <div class="minifacts">
+            <div><b>18</b><span>forms · 10 aliens + 8 Ultimates</span></div>
+            <div><b>44</b><span>animations</span></div>
+            <div><b>257</b><span>frames</span></div>
+            <div><b>v1.0.0</b><span>pack version</span></div>
+            <div><b>6.4 MB</b><span>pack size</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="demo-frame">
+            <img src="demo.gif" width="720" height="420" alt="Animated demo of the Red Ultimatrix AntiGem pet: idle red watch, activation, crimson transforming burst, official red dial flash, then Waterhazard and a run through all 8 Ultimate forms and NRG.">
+          </div>
+          <p class="caption">Albedo-red watch → crimson transform → Ultimate Hero Time! · demo shows Waterhazard, all 8 Ultimate forms and NRG</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Install</div>
+          <h2>Add Red Ultimatrix to AntiGem</h2>
+          <p>Two ways: add this repository as a <strong>Pet Store source</strong> for one-tap installs and updates, or import the downloaded <strong>redultimatrix.zip</strong> manually. The pack works offline once installed.</p>
+        </div>
+
+        <div class="install-grid">
+          <article class="card recommended">
+            <div class="card-head">
+              <h3>From the Pet Store</h3>
+              <span class="badge">Recommended</span>
+            </div>
+            <p>AntiGem reads <code>index.json</code> from this repository, downloads the pack and verifies its SHA-256 before installing.</p>
+            <ol class="steps">
+              <li>Open AntiGem → <strong>Settings → Pets → Pet Store</strong>.</li>
+              <li>Tap <strong>Add source</strong> and paste the source link below.</li>
+              <li>Find <strong>Red Ultimatrix ⌚</strong> in the list and tap <strong>Get</strong>.</li>
+              <li>Tap <strong>Use</strong>, or pick <strong>Red Ultimatrix</strong> from <strong>Settings → Pets</strong>.</li>
+            </ol>
+            <div class="codebox">
+              <code id="source-url">https://github.com/RDNRDEV/red-ultimatrix-pet</code>
+              <button class="copy" type="button" data-copy-target="source-url" data-copy="https://github.com/RDNRDEV/red-ultimatrix-pet">Copy</button>
+            </div>
+            <p class="hint">If the source list is empty after reinstalling AntiGem, just add this source again.</p>
+            <div class="card-actions">
+              <a class="btn small" href="https://github.com/RDNRDEV/red-ultimatrix-pet" target="_blank" rel="noopener">Open source repo ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>Manual import &amp; backup</h3>
+              <span class="badge">Offline-ready</span>
+            </div>
+            <p>Keep the zip on your phone or pendrive — it is everything needed to restore the pet even if GitHub is unavailable.</p>
+            <ol class="steps">
+              <li>Download <strong>redultimatrix.zip</strong> using the button below.</li>
+              <li>In AntiGem open <strong>Settings → Pets → Import a pack</strong>.</li>
+              <li>Select <code>redultimatrix.zip</code> and confirm the import.</li>
+              <li>Pick <strong>Red Ultimatrix</strong> under <strong>Settings → Pets</strong>.</li>
+            </ol>
+            <div class="card-actions">
+              <a class="btn primary small" href="https://github.com/RDNRDEV/red-ultimatrix-pet/releases/download/v1.0.0/redultimatrix.zip">Download redultimatrix.zip</a>
+              <a class="btn small" href="https://raw.githubusercontent.com/RDNRDEV/red-ultimatrix-pet/main/dist/redultimatrix.zip.sha256" target="_blank" rel="noopener">Checksum file</a>
+            </div>
+            <p class="checksum">SHA-256 of v1.0.0 pack:<br><code>dfcb5f370fdb82747967796e5af37260f179efdd0aee11f797160e8d8fba3489</code></p>
+            <p class="hint">Verify on a computer with <code>sha256sum -c redultimatrix.zip.sha256</code>.</p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <div class="ic">⌚</div>
+          <div><b>“Another pet with this id is installed” means it’s already there.</b> Just open <strong>Settings → Pets</strong> and select Red Ultimatrix — no need to install it twice. On a fresh AntiGem install the store button shows <strong>Get</strong> as usual. Red Ultimatrix has its own id (<code>redultimatrix</code>), so it installs next to the green Ultimatrix, Omnitrix, Alien Force and Omniverse pets.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Features</div>
+          <h2>Albedo-red Ultimatrix art. Every form.</h2>
+          <p>Not a static icon: the Red Ultimatrix is a full AntiGem picture pet with states, moves, reactions, sparkles, bubbles and haptics — and the complete Ultimate Alien origin roster.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 7.8 4.5L12 12zm0 18a9 9 0 0 1-7.8-4.5L12 12z"/></svg></div>
+            <h3>Official artwork, Albedo red</h3>
+            <p>The official <b>Ultimatrix watch</b> and dial recolored to Albedo’s red scheme (shapes untouched), plus official artwork for all <b>10 Ultimate Alien origin aliens and 8 Ultimate forms</b> sourced from the Ben 10 Wiki — not redrawn approximations.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 10V4.5a1.5 1.5 0 0 1 3 0V10"/><path d="M15 10V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-4.9-2.6L4 14.5a1.7 1.7 0 0 1 2.6-2.1L9 15"/></svg></div>
+            <h3>Tap to transform</h3>
+            <p>Every tap left, right or tickle randomly picks one of <b>18 forms</b>: activated red watch → crimson transforming burst → official red dial flash → the real alien or Ultimate form with a <b>name bubble, sparkles and haptics</b>.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
+            <h3>Ultimate Hero Time! special</h3>
+            <p>A special montage that cycles through <b>all 18 forms</b> — every Ultimate Alien origin alien and every Ultimate form — after the red dial flash. One tap for the complete Red Ultimatrix reveal.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div>
+            <h3>10 aliens + 8 Ultimate forms</h3>
+            <p>The 10 alien species introduced in <b>Ben 10: Ultimate Alien</b> — Ampfibian, Armodrillo, Chamalien, Clockwork, Eatle, Fasttrack, Juryrigg, NRG, Terraspin and Waterhazard — plus <b>Ultimate Big Chill, Cannonbolt, Echo Echo, Humungousaur, Spidermonkey, Swampfire, Way Big and Wildmutt</b>.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 20V9"/></svg></div>
+            <h3>Full state &amp; move set</h3>
+            <p>Idle, thinking, activated working, overdrive, juggling, sweeping, notification, attention, error shake, sleeping and waking — plus dance, wave, hop, spin, eat, yawn, look, love, happy, surprised, dizzy, angry, drag and annoyed, all in Albedo red.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.4 3 7.4 7 9 4-1.6 7-4.6 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Fan-use &amp; transparent licensing</h3>
+            <p>Unofficial, non-commercial fan pet. Original code, tooling and docs are <b>MIT</b>; the official Ben 10 artwork (including the recolored red watch) is <b>© Cartoon Network / Warner Bros. Discovery</b>, fan-use only, not for sale.</p>
+          </article>
+        </div>
+
+        <div class="transform-strip" aria-label="How a transformation plays">
+          <div class="tstep"><div class="num">Step 01</div><h4>Activated watch</h4><p>Tap triggers the official Ultimatrix artwork recolored red with a crimson energy glow.</p></div>
+          <div class="tstep"><div class="num">Step 02</div><h4>Crimson energy burst</h4><p>The red Ultimatrix flashes with particles and a sparkle burst.</p></div>
+          <div class="tstep"><div class="num">Step 03</div><h4>Red dial flash</h4><p>The recolored official dial emblem flares through the red glow.</p></div>
+          <div class="tstep"><div class="num">Step 04</div><h4>Form reveal</h4><p>The chosen alien or Ultimate form emerges, peaks and settles — name bubble + sparkles + haptics.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="aliens" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">The complete roster</div>
+          <h2>All 10 aliens and all 8 Ultimate forms</h2>
+          <p>Every alien species introduced in <strong>Ben 10: Ultimate Alien</strong> plus all 8 Ultimate forms, using official Ben 10 Wiki character artwork. Tap the watch and one of the <strong>18 forms</strong> appears at random — or trigger the special move to watch them all. This is the Albedo-red edition of the green Ultimatrix pet, so it intentionally shares the same 18-form Ultimate Alien roster; both install side by side. Classic Omnitrix, Alien Force and Omniverse-only aliens are still left out.</p>
+        </div>
+        <div class="group-title"><h3>The 10 Ultimate Alien aliens</h3><span>Introduced in Ultimate Alien</span></div>
+        <div class="aliens-grid">
+          <figure class="alien"><img src="aliens/ampfibian.png" width="320" height="360" loading="lazy" alt="Ampfibian alien artwork"><figcaption>Ampfibian<span>ALIEN 01 / 10</span></figcaption></figure>
+          <figure class="alien"><img src="aliens/armodrillo.png" width="320" height="360" loading="lazy" alt="Armodrillo alien artwork"><figcaption>Armodrillo<span>ALIEN 02 / 10</span></figcaption></figure>
+          <figure class="alien"><img src="aliens/chamalien.png" width="320" height="360" loading="lazy" alt="Chamalien alien artwork"><figcaption>Chamalien<span>ALIEN 03 / 10</span></figcaption></figure>
+          <figure class="alien"><img src="aliens/clockwork.png" width="320" height="360" loading="lazy" alt="Clockwork alien artwork"><figcaption>Clockwork<span>ALIEN 04 / 10</span></figcaption></figure>
+          <figure class="alien"><img src="aliens/eatle.png" width="320" height="360" loading="lazy" alt="Eatle alien artwork"><figcaption>Eatle<span>ALIEN 05 / 10</span></figcaption></figure>
+          <figure class="alien"><img src="aliens/fasttrack.png" width="320" height="360" loading="lazy" alt="Fasttrack alien artwork"><figcaption>Fasttrack<span>ALIEN 06 / 10</span></figcaption></figure>
+          <figure class="alien"><img src="aliens/juryrigg.png" width="320" height="360" loading="lazy" alt="Juryrigg alien artwork"><figcaption>Juryrigg<span>ALIEN 07 / 10</span></figcaption></figure>
+          <figure class="alien"><img src="aliens/nrg.png" width="320" height="360" loading="lazy" alt="NRG alien artwork"><figcaption>NRG<span>ALIEN 08 / 10</span></figcaption></figure>
+          <figure class="alien"><img src="aliens/terraspin.png" width="320" height="360" loading="lazy" alt="Terraspin alien artwork"><figcaption>Terraspin<span>ALIEN 09 / 10</span></figcaption></figure>
+          <figure class="alien"><img src="aliens/waterhazard.png" width="320" height="360" loading="lazy" alt="Waterhazard alien artwork"><figcaption>Waterhazard<span>ALIEN 10 / 10</span></figcaption></figure>
+        </div>
+        <div class="group-title gold" id="ultimates"><h3>The 8 Ultimate forms</h3><span>Evolved by the Ultimatrix</span></div>
+        <div class="aliens-grid">
+          <figure class="alien ult"><img src="aliens/ultimatebigchill.png" width="320" height="360" loading="lazy" alt="Ultimate Big Chill Ultimate form artwork"><figcaption>Ultimate Big Chill<span>ULTIMATE 01 / 08</span></figcaption></figure>
+          <figure class="alien ult"><img src="aliens/ultimatecannonbolt.png" width="320" height="360" loading="lazy" alt="Ultimate Cannonbolt Ultimate form artwork"><figcaption>Ultimate Cannonbolt<span>ULTIMATE 02 / 08</span></figcaption></figure>
+          <figure class="alien ult"><img src="aliens/ultimateechoecho.png" width="320" height="360" loading="lazy" alt="Ultimate Echo Echo Ultimate form artwork"><figcaption>Ultimate Echo Echo<span>ULTIMATE 03 / 08</span></figcaption></figure>
+          <figure class="alien ult"><img src="aliens/ultimatehumungousaur.png" width="320" height="360" loading="lazy" alt="Ultimate Humungousaur Ultimate form artwork"><figcaption>Ultimate Humungousaur<span>ULTIMATE 04 / 08</span></figcaption></figure>
+          <figure class="alien ult"><img src="aliens/ultimatespidermonkey.png" width="320" height="360" loading="lazy" alt="Ultimate Spidermonkey Ultimate form artwork"><figcaption>Ultimate Spidermonkey<span>ULTIMATE 05 / 08</span></figcaption></figure>
+          <figure class="alien ult"><img src="aliens/ultimateswampfire.png" width="320" height="360" loading="lazy" alt="Ultimate Swampfire Ultimate form artwork"><figcaption>Ultimate Swampfire<span>ULTIMATE 06 / 08</span></figcaption></figure>
+          <figure class="alien ult"><img src="aliens/ultimatewaybig.png" width="320" height="360" loading="lazy" alt="Ultimate Way Big Ultimate form artwork"><figcaption>Ultimate Way Big<span>ULTIMATE 07 / 08</span></figcaption></figure>
+          <figure class="alien ult"><img src="aliens/ultimatewildmutt.png" width="320" height="360" loading="lazy" alt="Ultimate Wildmutt Ultimate form artwork"><figcaption>Ultimate Wildmutt<span>ULTIMATE 08 / 08</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">FAQ</div>
+          <h2>Questions, answered</h2>
+          <p>Everything about installing, backing up and licensing the Ultimatrix pet.</p>
+        </div>
+
+        <div class="faq">
+          <details open>
+            <summary>Is Ultimatrix in the official AntiGem Pet Store?</summary>
+            <div class="answer">
+              <p>No. The official <code>antigem/antigem_pets</code> store requires original characters and artwork with no existing brands, so a Ben 10 fan pet can’t be listed there. It is published as a public community source instead: add <code>https://github.com/RDNRDEV/red-ultimatrix-pet</code> via <strong>Pet Store → Add source</strong> and install it with the same <strong>Get</strong> flow.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Why 18 forms — and why do they match the green Ultimatrix?</summary>
+            <div class="answer">
+              <p>This pet keeps the same series-only 18-form roster as the green Ultimatrix pet: the <strong>10 alien species introduced in Ben 10: Ultimate Alien</strong> plus the <strong>8 Ultimate forms</strong>. Because Red Ultimatrix is an Albedo-red alternate-color edition of that watch, the 18 forms overlap with the green Ultimatrix on purpose — Red Ultimatrix has its own id (<code>redultimatrix</code>) and installs alongside it. Classic Omnitrix, Alien Force and Omniverse-only aliens are still left out.</p>
+            </div>
+          </details>
+          <details>
+            <summary>I got “Another pet with this id is installed” — what now?</summary>
+            <div class="answer">
+              <p>That means Red Ultimatrix (<code>redultimatrix</code>) is already installed on your phone. Open <strong>Settings → Pets</strong> and select <strong>Red Ultimatrix</strong>, or delete the existing copy first if you want to reinstall it from the source. Red Ultimatrix has its own id, so it installs alongside the green Ultimatrix and the other Ben 10 pets.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Does the pet have sound?</summary>
+            <div class="answer">
+              <p>No. AntiGem picture pets don’t support custom audio or voices. Red Ultimatrix uses official artwork (watch recolored red), motion, crimson glow and sparkles, text speech bubbles (<code>Waterhazard!</code>, <code>Ultimate Swampfire!</code>, <code>It’s Ultimate Hero Time!</code> …) and haptic feedback only.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do I back it up or restore it after reinstalling AntiGem?</summary>
+            <div class="answer">
+              <p>Keep <code>redultimatrix.zip</code> somewhere safe such as your Downloads folder, a pendrive or cloud storage. To restore, open <strong>Settings → Pets → Import a pack</strong>, choose the zip and select <strong>Red Ultimatrix</strong>. The zip contains <code>pack.json</code> plus all 44 sheets — it is the complete pet.</p>
+              <p>If GitHub is still available, adding the source link again also works: <code>https://github.com/RDNRDEV/red-ultimatrix-pet</code>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What version of AntiGem do I need?</summary>
+            <div class="answer">
+              <p>Any AntiGem build whose Pets settings include <strong>Pet Store → Add source</strong> and <strong>Import a pack</strong> and that supports picture pets. The pack uses <code>pack.json</code> schema 1 with the <code>antigem</code> block. If those buttons are missing, update AntiGem first.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What license applies to the pet?</summary>
+            <div class="answer">
+              <p>Two layers: the original code, tooling, store metadata and documentation are licensed under <strong>MIT</strong> (see <code>LICENSE-CODE</code>). The official Ben 10 artwork, characters, names and logos — and images containing them — remain the property of Cartoon Network / Warner Bros. Discovery and are shared for <strong>non-commercial fan use only</strong>. The pet must not be sold. The pack is not listed in the official store.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do I verify the download?</summary>
+            <div class="answer">
+              <p>The SHA-256 of <code>redultimatrix.zip</code> v1.0.0 is <code>dfcb5f370fdb82747967796e5af37260f179efdd0aee11f797160e8d8fba3489</code>. Download the matching <code>redultimatrix.zip.sha256</code> file and run <code>sha256sum -c redultimatrix.zip.sha256</code> (Linux/macOS/WSL); it should print <code>redultimatrix.zip: OK</code>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Can I edit or reuse parts of the repository?</summary>
+            <div class="answer">
+              <p>Yes — the scripts, validation tooling, site code and docs are MIT, so you can reuse them freely. If you redistribute artwork or images containing official Ben 10 characters, keep the fan-use notice and credits, don’t sell them, and don’t claim ownership. The red watch is official green Ultimatrix art recolored, not a new official render. See <code>NOTICE.md</code> in the repository for every artwork source link.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="notice" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Credits &amp; licensing</div>
+          <h2>Fan-made, credited, and transparent</h2>
+          <p>We didn’t redraw the Ultimatrix or any alien. The official green Ultimatrix artwork is recolored to Albedo’s red with shapes, line art and shading untouched; the forms use official artwork as-is inside original layout, glow and animation frames.</p>
+        </div>
+        <div class="notice-box">
+          <article class="card">
+            <div class="card-head"><h3>What you can and can’t do</h3></div>
+            <ul class="license-list">
+              <li><span class="tick">✓</span><span><b>Original code &amp; docs — MIT.</b> Build scripts, validation tooling, store metadata, landing page and README are MIT licensed in <code>LICENSE-CODE</code>.</span></li>
+              <li><span class="tick">✓</span><span><b>Personal fan use.</b> Install the pet, share the source link, back up the zip, and use it on your own devices.</span></li>
+              <li><span class="cross">✕</span><span><b>No ownership of Ben 10 art.</b> The official artwork, characters and names are © Cartoon Network / Turner Broadcasting System / Warner Bros. Discovery and are not covered by MIT.</span></li>
+              <li><span class="cross">✕</span><span><b>Not for sale.</b> Don’t sell the pack, artwork or images containing the artwork, and don’t present this as an official Cartoon Network, Warner Bros. or AntiGem release.</span></li>
+            </ul>
+            <p class="hint">Full artwork source links and terms: <a href="https://github.com/RDNRDEV/red-ultimatrix-pet/blob/main/NOTICE.md" target="_blank" rel="noopener">NOTICE.md ↗</a> · <a href="https://github.com/RDNRDEV/red-ultimatrix-pet/blob/main/LICENSE-CODE" target="_blank" rel="noopener">LICENSE-CODE ↗</a></p>
+          </article>
+          <article class="card">
+            <div class="card-head"><h3>Built openly</h3></div>
+            <p>The pack is validated on every push: store index, 44 animations, 257 frames, sheet dimensions, zip contents, checksum and docs assets.</p>
+            <ul class="license-list">
+              <li><span class="tick">✓</span><span><b>44 animations</b> / <b>257 frames</b> / 200×200 art canvas, smooth (not pixel art)</span></li>
+              <li><span class="tick">✓</span><span><b>18 forms</b>: 10 Ultimate Alien origin aliens + 8 Ultimate forms, including <b>Ultimate Hero Time!</b> montage</span></li>
+              <li><span class="tick">✓</span><span><b>CI validation</b> via <code>tools/validate.py</code> on GitHub Actions</span></li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn small" href="https://github.com/RDNRDEV/red-ultimatrix-pet" target="_blank" rel="noopener">Repository ↗</a>
+              <a class="btn ghost small" href="https://github.com/RDNRDEV/red-ultimatrix-pet/releases/tag/v1.0.0" target="_blank" rel="noopener">Release v1.0.0 ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="favicon.svg" alt="" width="36" height="36">
+          <div><strong style="color: var(--cream);">Red Ultimatrix — Albedo's Ultimate Alien Pet for AntiGem</strong><br>Fan-made picture pet source. Tap to go ultimate.</div>
+        </div>
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="https://github.com/RDNRDEV/red-ultimatrix-pet" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/RDNRDEV/red-ultimatrix-pet/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/RDNRDEV/red-ultimatrix-pet/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+          <a href="https://github.com/RDNRDEV/red-ultimatrix-pet/blob/main/NOTICE.md" target="_blank" rel="noopener">Credits</a>
+          <a href="https://github.com/RDNRDEV/red-ultimatrix-pet/issues" target="_blank" rel="noopener">Report / remove</a>
+        </nav>
+      </div>
+      <p class="footer-note"><b>Unofficial, non-commercial fan project.</b> All Ben 10 characters, names, logos and artwork are © Cartoon Network / Turner Broadcasting System / Warner Bros. Discovery. Not affiliated with, sponsored by or endorsed by Cartoon Network, Warner Bros. Discovery, the Ben 10 Wiki or the AntiGem team. Official Ben 10 artwork sourced from the Ben 10 Wiki, with the official Ultimatrix watch artwork recolored red, used for non-commercial fan use only; not for sale. Original code, tooling and docs are MIT licensed (<a href="https://github.com/RDNRDEV/red-ultimatrix-pet/blob/main/LICENSE-CODE" target="_blank" rel="noopener">LICENSE-CODE</a>). If you are a rights holder and want this pack removed, please open an issue on the repository.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      document.querySelectorAll(".copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          var done = function () {
+            var old = btn.textContent;
+            btn.textContent = "Copied!";
+            btn.disabled = true;
+            window.setTimeout(function () { btn.textContent = old; btn.disabled = false; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () {
+              if (fallbackCopy(text)) done();
+            });
+          } else if (fallbackCopy(text)) {
+            done();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "id": "redultimatrix",
+  "name": "Red Ultimatrix",
+  "version": "1.0.0",
+  "description": "Albedo's red Ultimatrix from Ben 10 as a smooth picture pet. Official Ultimatrix artwork recolored Albedo red, plus all 10 Ultimate Alien origin aliens and all 8 Ultimate forms: tap to transform, or unleash the Ultimate Hero Time! montage.",
+  "authors": [
+    {
+      "name": "RDNRDEV",
+      "github": "RDNRDEV"
+    }
+  ],
+  "license": "Fan use only — Ben 10 © Cartoon Network",
+  "tags": [
+    "ben10",
+    "ultimatrix",
+    "albedo",
+    "red",
+    "ultimate-alien",
+    "cartoon",
+    "watch",
+    "aliens",
+    "ultimate-forms",
+    "transformation",
+    "fan-art"
+  ],
+  "emoji": "⌚",
+  "source": "https://github.com/RDNRDEV/red-ultimatrix-pet"
+}

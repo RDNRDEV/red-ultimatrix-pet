@@ -1,0 +1,66 @@
+{
+  "format": "antigem-pet-index",
+  "format_version": 1,
+  "repository": "RDNRDEV/red-ultimatrix-pet",
+  "name": "Red Ultimatrix Pet",
+  "description": "Unofficial fan-made Ben 10: Ultimate Alien Red Ultimatrix pet using official artwork recolored to Albedo's red, with all 10 Ultimate Alien origin aliens and all 8 Ultimate forms.",
+  "pets": [
+    {
+      "id": "redultimatrix",
+      "name": "Red Ultimatrix",
+      "version": "1.0.0",
+      "description": "Albedo's red Ultimatrix from Ben 10 as a smooth picture pet. Official Ultimatrix artwork recolored Albedo red, plus all 10 Ultimate Alien origin aliens and all 8 Ultimate forms: tap to transform, or unleash the Ultimate Hero Time! montage.",
+      "authors": [
+        {
+          "name": "RDNRDEV",
+          "github": "RDNRDEV"
+        }
+      ],
+      "license": "Fan use only — Ben 10 © Cartoon Network",
+      "tags": [
+        "ben10",
+        "ultimatrix",
+        "albedo",
+        "red",
+        "ultimate-alien",
+        "cartoon",
+        "watch",
+        "aliens",
+        "ultimate-forms",
+        "transformation",
+        "fan-art"
+      ],
+      "emoji": "⌚",
+      "source": "https://github.com/RDNRDEV/red-ultimatrix-pet/tree/main/pets/redultimatrix",
+      "min_app": "",
+      "pixel_art": false,
+      "animations": 44,
+      "frames": 257,
+      "states": [
+        "idle",
+        "thinking",
+        "working",
+        "juggling",
+        "sweeping",
+        "notification",
+        "attention",
+        "error",
+        "sleeping",
+        "waking"
+      ],
+      "reactions": [
+        "tapLeft",
+        "tapRight",
+        "tickle",
+        "annoyed",
+        "drag"
+      ],
+      "preview": "pets/redultimatrix/preview.png",
+      "preview_sha256": "94f640b2b6258f96791879b2267946a59f2c06446f71f9a630ee173cac582c2e",
+      "zip": "dist/redultimatrix.zip",
+      "size": 6725841,
+      "sha256": "dfcb5f370fdb82747967796e5af37260f179efdd0aee11f797160e8d8fba3489",
+      "updated": "2026-12-29T18:45:00+05:30"
+    }
+  ]
+}
